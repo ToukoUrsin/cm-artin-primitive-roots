@@ -1,0 +1,154 @@
+cm-artin-primitive-roots
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes material from the works listed below, each under the Apache License,
+Version 2.0. The header of every file that contains such material names the source, the commit,
+the part used and the changes made.
+
+
+1. lefttosolve2/open-math-agents (https://github.com/lefttosolve2/open-math-agents)
+
+File proofs/ArtinPrimitiveRootsConjecture.conditional_artin_primitive_roots.parts.i.lean at commit
+f9b050eddd58ec2f77247bd1d093f3dc21da250b (29 November 2026, GitHub account parker-spec).
+
+Used in:
+- ArtinPrimitiveRoots/Port/Base.lean, R0.lean, L0.lean, H0a.lean, H0b.lean, H0c.lean, A0.lean:
+  a port of part of that file (the explicit formula for Dedekind zeta functions under the Riemann
+  hypothesis, the prime ideal theorem and a uniform Chebyshev bound) to Lean 4.36.0 and Mathlib
+  fc4f59e5, split into several files, with proofs repaired where the port required it.
+- ArtinPrimitiveRoots/W/STA1A.lean: three lemmas derived from that file.
+- ArtinPrimitiveRoots/W/KDISC1.lean: the proof of kummerDiscBound follows four lemmas of that file.
+- RankArtin/Port/H0bQ.lean, H0cQ.lean: the same port of two parts of that file, with the Riemann
+  hypothesis replaced by a zero-free half-plane given as a hypothesis.
+- RankArtin/W/QSTA.lean: one argument (QSTA_pit) follows a lemma of that file.
+Files that only import these (for example ArtinPrimitiveRoots/W/STU.lean, STUA.lean and
+RankArtin/W/QSTU.lean) say so in their headers.
+
+The NOTICE file of that repository reads, in full:
+
+    Left to Solve (https://lefttosolve.com)
+    Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+
+    Licensing of this repository
+    ----------------------------
+    - Source code of the site, the desk and the tools, and every Lean file in proofs/,
+      reductions/ and statements/: Apache License 2.0 (see LICENSE). Each Lean proof
+      remains credited to the GitHub account named in its header.
+    - Problem texts and metadata in data/ and content/ that are taken from the OEIS,
+      MathOverflow or Mathematics Stack Exchange: Creative Commons Attribution-ShareAlike
+      4.0 International (CC BY-SA 4.0), the licence of those sources. Each problem keeps a
+      link to its source page.
+    - Formal statements imported from google-deepmind/formal-conjectures: Apache License 2.0,
+      Copyright The Formal Conjectures Authors.
+    - Problem descriptions from erdosproblems.com, the Open Problem Garden, arXiv papers and
+      other sources remain the property of their authors; this repository quotes them with a
+      link to the source.
+    - Sponsor names and logos in public/sponsor-logos/ are trademarks of their owners and are
+      not covered by these licences.
+
+    Earlier contributions
+    ---------------------
+    Proofs and other files merged before 29 November 2026 were submitted without an explicit licence line. They are
+    published here under the same terms as above; any author who disagrees can ask for their file to be removed by
+    opening an issue.
+
+The header of the source file carries these notices, in full:
+
+    # Dedekind zeta bounds for the Artin tail
+
+    Adapted under Apache-2.0 from AxiomMath/DedekindZetaZeroFree at
+    15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4 and LeanPool/lean-pool at
+    68aa6ee63d20ad76bcc15f595adfc72949991f06. Port from the ERH H1 reference.
+    Includes Kummer degree positivity and tail components adapted under Apache-2.0
+    from @senamakel (parts.i.R1.H2/H3/H4), @aliuyar1234, @pyaf (parts.ii.R1), PrimeNumberTheoremAnd, and artin-grh.
+    Copyright (c) 2026 The FLT Project. All rights reserved.
+    Authors: The FLT Project
+    Copyright (c) 2026 Imperial College London. All rights reserved.
+
+
+2. AxiomMath/erh-totally-real (https://github.com/AxiomMath/erh-totally-real)
+
+Files lean/Lib/Analytic/HeckeHalfPlane.lean and main.lean at commit
+c578e9b1b80b7d649bde82eb8f0ff02d176ae301 (29 November 2026).
+
+Used in CircleArtin/Upstream.lean:
+- the namespace New of that file is a copy of lines 27 to 344 of lean/Lib/Analytic/HeckeHalfPlane.lean
+  (definitions and lemmas for the entire Hecke L-function of a ray class character), with the changes
+  listed in the header of CircleArtin/Upstream.lean;
+- the statements (name, type and docstring) of the theorems totallyReal_poleRemovedZeta and
+  centralConj_poleRemovedZeta of main.lean, which are declared here as axioms. Their proofs are not
+  included.
+
+Neither source file names a copyright holder. The README of that repository is titled "The extended
+Riemann hypothesis for totally real fields" and names Axiom Math. The NOTICE file of that repository
+reads, in full:
+
+    GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+    Copyright 2026 Anthropic, PBC
+
+    This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+    This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+    types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+    This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+    (https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+    dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+    pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+    under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+    mhuisi).
+
+    Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+    (copyright the Mathlib authors, Apache License, Version 2.0).
+    See ATTRIBUTION.md.
+
+
+3. google-deepmind/formal-conjectures (https://github.com/google-deepmind/formal-conjectures)
+
+Copyright 2025 The Formal Conjectures Authors.
+
+Files FormalConjectures/Wikipedia/ArtinPrimitiveRootsConjecture.lean,
+FormalConjecturesForMathlib/Data/Nat/Squarefree.lean and
+FormalConjecturesForMathlib/Data/Set/Density.lean at commit
+04b019a1a11dc6009ab6700eb41f5834be40fc3c.
+
+Used in ArtinPrimitiveRoots/Statement.lean and ArtinPrimitiveRoots/Density.lean: definitions copied
+with the changes named in the headers of those two files. That repository has no NOTICE file.
+
+
+4. AxiomMath/DedekindZetaZeroFree (https://github.com/AxiomMath/DedekindZetaZeroFree)
+
+File DedekindZetaZeroFree/Main.lean at commit 15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4.
+
+Used in RankArtin/Upstream.lean: the statement of the theorem dedekindZeta_ne_zero, declared there as
+an axiom; the proof is not included (RankArtin/Final31Import.lean imports the theorem itself). That
+repository has no NOTICE file, and neither its LICENSE nor its source files name a copyright holder.
+Its README says: "The investigators, Dean Cureton and Jesse Thorner, directed the research and made
+the mathematical judgments. AxiomProver generated the proofs and Lean formalization. The work was
+developed at Axiom Math."
+
+The same commit of that work is also a build dependency (see below).
+
+
+5. Earlier repositories of the same copyright holder
+
+- https://github.com/ToukoUrsin/artin-primitive-roots (Apache License, Version 2.0, Copyright 2026
+  Touko Ursin): the directory ArtinPrimitiveRoots/ is the part of that repository which the other
+  libraries here import (38 of its files). The material of entries 1 and 3 came through it.
+- https://github.com/ToukoUrsin/brauer-siegel (Apache License, Version 2.0, Copyright 2026 Touko
+  Ursin): CircleArtin/Upstream.lean and CircleArtin/Port/ZetaChar.lean were first written there; the
+  changes are listed in the headers of the two files.
+
+
+Dependencies, not included
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4), Mathlib
+(https://github.com/leanprover-community/mathlib4) and AxiomMath/DedekindZetaZeroFree, all under the
+Apache License, Version 2.0. The build tool fetches them and their dependencies from their public
+repositories at the revisions pinned in lake-manifest.json: TauCeti, batteries, aesop, Qq,
+ProofWidgets4, import-graph, LeanSearchClient and plausible under the Apache License, Version 2.0,
+and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021 mhuisi). DedekindZetaZeroFree
+carries its own vendored copy of FiniteAbelianGlobalReciprocityv2 (vendor/class-field-theory, Apache
+License, Version 2.0).
